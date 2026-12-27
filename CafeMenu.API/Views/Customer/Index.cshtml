@@ -1,0 +1,99 @@
+﻿@{
+    ViewData["Title"] = "خانه";
+    Layout = "CustomerLayout";
+}
+<div class="customer-page">
+    <!--Header-->
+    <header class="customer-header">
+        <a href="/Customer/Index" class="brand">
+            <span class="brand-symbol">M</span>
+            <div class="brand-name">
+                <strong>کافه مدام</strong>
+                <small>MODAM CAFE</small>
+            </div>
+        </a>
+        <button class="header-cart" type="button">
+            <span>☘️</span>
+            <small>.</small>
+        </button>
+    </header>
+    <!--Hero Banner-->
+    <section class="hero-banner">
+
+        <div class="hero-content">
+            <span class="hero-lable">A MOMENT OF BLISS</span>
+            <h1>لحظه ای برای <br/>
+                آرامش و طعم خوب</h1>
+            <p>
+                عطر قهوه, طعم لحظه ها و حس خوب کنار هم بودن.
+            </p>
+            <a href="#menu" class="hero-button">
+                مشاهده منو
+                <span>⬅️</span>
+            </a>
+        </div>
+        <div class="hero-decoration">
+            <span>☕️</span>
+        </div>
+    </section>
+    <!--Categories-->
+    <section class="categories-section" id="menu">
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">EXPLORE OUR MENU</span>
+                <h2>چی میل دارید؟</h2>
+            </div>
+            <a href="/Customer/Menu">مشاهده همه </a>
+        </div>
+        <div class="category-slider">
+            <button class="category-item active" type="button">
+               <span>✧</span>
+               <strong>همه</strong>
+            </button>
+            <button class="category-item" type="button">
+                <span>☕️</span>
+                <strong>قهوه</strong>
+
+            </button>
+            <button class="category-item" type="button">
+                <span>♨</span>
+                <strong>نوشیدی گرم</strong>
+            </button>
+            <button class="category-item" type="button">
+                <span>🥮</span>
+                <strong>کیک و دسر</strong>
+
+            </button>
+        </div>
+    </section>
+    <!--Products-->
+    <section class="products-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">OUR SELECTION</span>
+                <h2>پیشنهاد کافه</h2>
+            </div>
+        </div>
+        <div class="products-container">
+            <div class="products-empty">
+                <span>☕️</span>
+                <p>محصولات منو در حال بارگذاری هستند....</p>
+            </div>
+        </div>
+    </section>
+    <!--bottom Navigation-->
+    <nav class="bottom-navigation">
+        <a href="/Customer/Index" class="bottom-nav-item active">
+        <span>🏠</span>
+        <small>خانه</small>
+        </a>
+        <a href="/Customer/Menu" class="bottom-nav-item">
+        <span>⿳</span>
+        <small>منو</small>
+        </a>
+        <a href="/Customer/Cart" class="bottom-nav-item">
+        <span>🛒</span>
+        <small>سبد خرید</small>
+        </a>
+    </nav>
+</div>

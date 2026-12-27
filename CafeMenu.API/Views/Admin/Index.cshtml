@@ -1,0 +1,279 @@
+﻿@model List<CafeMenu.Application.DTOs.ProductDto>
+@{
+    ViewData["Title"] = "داشبورد مدیریت";
+    Layout = "_Layout";
+    var productCount = ViewBag.ProductCount ?? 0;
+    var categoryCount = ViewBag.CategoryCount ?? 0;
+    var unavailableCount = ViewBag.UnavailableCount ?? 0;
+    var latestProducts = Model ?? new List<CafeMenu.Application.DTOs.ProductDto>();
+}
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="/images/icons/coffee-sidebar.png"
+                     alt="Cafe Menu Logo" />
+            </div>
+
+            <h2>کافه منو</h2>
+            <span>CAFE MENU ADMIN</span>
+        </div>
+        <nav class="sidebar-menu">
+
+            <a asp-controller="Admin" asp-action="Index" class="menu-item active">
+                <span class="menu-icon">⌂</span>
+                <span>داشبورد</span>
+            </a>
+
+            <a asp-controller="Products" asp-action="Index" class="menu-item">
+                <span class="menu-icon">♨</span>
+                <span>محصولات</span>
+            </a>
+
+            <a asp-controller="Categories" asp-action="Index" class="menu-item">
+                <span class="menu-icon">❖</span>
+                <span>دسته‌بندی‌ها</span>
+            </a>
+
+            <a asp-controller="Settings" asp-action="Index" class="menu-item">
+                <span class="menu-icon">⚙</span>
+                <span>تنظیمات کافه</span>
+            </a>
+
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-decoration">🌿</div>
+            <p>Good Coffee<br />Good Mood ♡</p>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="logout-button">
+                    <span>⇥</span>
+                    خروج از حساب
+                </button>
+            </form>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div class="topbar-greeting">
+                <span>پنل مدیریت کافه</span>
+                <small>خوش آمدید، روز خوبی داشته باشید.</small>
+            </div>
+            <div class="topbar-user">
+                <button class="notification-button" type="button">♧</button>
+                <div class="user-info">
+                    <strong>مدیر کافه</strong>
+                    <small>مدیر سیستم</small>
+                </div>
+                <div class="user-avatar">A</div>
+            </div>
+        </header>
+        <div class="dashboard-content">
+            <!-- Welcome Banner -->
+<section class="welcome-banner">
+
+    <div class="welcome-banner-images">
+        <img src="~/images/coffee-banner.png"
+             asp-append-version="true"
+             alt="تصویر کافه" />
+    </div>
+
+    <div class="welcome-text">
+        <span class="welcome-label">CAFE MANAGEMENT</span>
+
+        <h1>به پنل مدیریت کافه خوش آمدید!</h1>
+
+        <p>امیدواریم امروز روز خوبی داشته باشید ☕</p>
+
+        <a asp-controller="Products"
+           asp-action="Index"
+           class="banner-button">
+            مشاهده محصولات
+        </a>
+    </div>
+
+</section>
+            <!-- Statistics -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon coffee-icon">
+                        <img src="/images/icons/coffee-products.png"
+                             alt="محصولات" />
+                    </div>
+                    <div class="stat-information">
+                        <span>مجموع محصولات</span>
+                        <strong>@productCount</strong>
+                        <small>تعداد محصولات ثبت‌شده</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon category-icon">
+                        <img src="/images/icons/categories.png"
+                             alt="دسته‌بندی‌ها" />
+                    </div>
+                    <div class="stat-information">
+                        <span>دسته‌بندی‌ها</span>
+                        <strong>@categoryCount</strong>
+                        <small>مجموع دسته‌بندی‌ها</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warning-icon">
+                        <img src="/images/icons/unavailable.png"
+                             alt="محصولات ناموجود" />
+                    </div>
+                    <div class="stat-information">
+                        <span>محصولات ناموجود</span>
+                        <strong>@unavailableCount</strong>
+                        <small>نیازمند بررسی</small>
+                    </div>
+                </div>
+            </section>
+            <!-- Middle Section -->
+            <section class="dashboard-middle">
+                <div class="dashboard-panel overview-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>نمای کلی منو</h3>
+                            <p>وضعیت محصولات و دسته‌بندی‌های کافه</p>
+                        </div>
+                        <span class="panel-heading-icon">▥</span>
+                    </div>
+                    <div class="overview-content">
+                        <div class="overview-circle">
+                            <div>
+                                <strong>@productCount</strong>
+                                <span>محصول</span>
+                            </div>
+                        </div>
+                        <div class="overview-details">
+                            <div class="overview-detail">
+                                <span class="detail-dot available-dot"></span>
+                                <span>محصولات موجود</span>
+                                <strong>@(productCount - unavailableCount)</strong>
+                            </div>
+                            <div class="overview-detail">
+                                <span class="detail-dot unavailable-dot"></span>
+                                <span>محصولات ناموجود</span>
+                                <strong>@unavailableCount</strong>
+                            </div>
+                            <div class="overview-detail">
+                                <span class="detail-dot category-dot"></span>
+                                <span>دسته‌بندی‌ها</span>
+                                <strong>@categoryCount</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-panel quick-actions-panel">
+                   <div class="panel-heading">
+                        <div class="quick-heading">
+                            <img src="/images/icons/bolt-quick-actions.png"
+                                 alt=""
+                                 class="quick-bolt" />
+
+                            <div>
+                                <h3>عملیات سریع</h3>
+                                <p>مدیریت آسان کافه</p>
+                            </div>
+                        </div>
+                   </div>
+                   <div class="quick-actions">
+                        <a asp-controller="Products"
+                           asp-action="Create"
+                           class="quick-action primary-action">
+                            <span>＋</span>
+                            افزودن محصول
+                        </a>
+                        <a asp-controller="Categories"
+                           asp-action="Create"
+                           class="quick-action secondary-action">
+                            <span>▦</span>
+                            افزودن دسته‌بندی
+                        </a>
+                        <a asp-controller="Settings"
+                           asp-action="Index"
+                           class="quick-action light-action">
+                            <span>⚙</span>
+                            تنظیمات کافه
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <!-- Recent Products -->
+            <section class="dashboard-panel recent-products-panel">
+                <div class="panel-heading">
+                    <div>
+                        <div class="recent-products-title">
+                            <img src="/images/icons/latest-products.png"
+                                 alt=""
+                                 class="recent-products-icon" />
+
+                            <div>
+                                <h3>آخرین محصولات اضافه‌شده</h3>
+                                <p>آخرین تغییرات منوی کافه</p>
+                            </div>
+                        </div>
+                     
+                    </div>
+                    <a asp-controller="Products"
+                       asp-action="Index"
+                       class="view-all-link">
+                        مشاهده همه ←
+                    </a>
+                </div>
+                @if (latestProducts.Any())
+                {
+                    <div class="recent-products-grid">
+                        @foreach (var product in latestProducts)
+                        {
+                            <article class="recent-product-card">
+                                <div class="product-image">
+                                    @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                                    {
+                                        <img src="@product.ImageUrl"
+                                             alt="@product.Name" />
+                                    }
+                                    else
+                                    {
+                                        <div class="product-image-placeholder">☕</div>
+                                    }
+                                    <span class="product-status @(product.IsAvailable ? "status-available" : "status-unavailable")">
+                                        @(product.IsAvailable ? "موجود" : "ناموجود")
+                                    </span>
+                                </div>
+                                <div class="product-card-info">
+
+                                    <h4>@product.Name</h4>
+
+                                    <span>@product.CategoryName</span>
+
+                                    <strong>
+                                        @product.Price.ToString("N0")
+                                        <small>تومان</small>
+                                    </strong>
+
+                                </div>
+                            </article>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-products">
+                        <span>☕</span>
+                        <p>هنوز محصولی ثبت نشده است.</p>
+                    </div>
+                }
+            </section>
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+                <span>Café Menu Admin Panel</span>
+                <span>ساخته‌شده با عشق و قهوه ♡</span>
+            </footer>
+        </div>
+    </main>
+</div>
