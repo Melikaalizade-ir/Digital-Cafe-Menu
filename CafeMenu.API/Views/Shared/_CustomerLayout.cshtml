@@ -1,0 +1,100 @@
+﻿@using CafeMenu.Application.DTOs.CafeSettings
+@inject CafeMenu.Application.Services.ICafeSettingsService CafeSettingsService
+
+@{
+    var cafeSettings = await CafeSettingsService.GetSettingsAsync();
+
+    var cafeName = !string.IsNullOrWhiteSpace(cafeSettings.CafeName)
+        ? cafeSettings.CafeName
+        : "کافه مدام";
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @cafeName</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/customer.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    @RenderBody()
+
+    <footer class="customer-footer">
+
+        <div class="customer-footer-brand">
+            @if (!string.IsNullOrWhiteSpace(cafeSettings?.LogoUrl))
+            {
+                <img src="@cafeSettings.LogoUrl" alt="@cafeName" />
+            }
+            else
+            {
+                <span>☕</span>
+            }
+
+            <h3>@cafeName</h3>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(cafeSettings?.Address))
+        {
+            <p class="footer-address">
+                <span>⌖</span>
+                @cafeSettings.Address
+            </p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(cafeSettings?.PhoneNumber))
+        {
+            <a class="footer-contact" href="tel:@cafeSettings.PhoneNumber">
+                <span>☎</span>
+                @cafeSettings.PhoneNumber
+            </a>
+        }
+
+        <div class="footer-socials">
+
+            @if (!string.IsNullOrWhiteSpace(cafeSettings?.InstagramUrl))
+            {
+                <a href="@cafeSettings.InstagramUrl"
+                                  target="_blank"
+                                  rel="noopener noreferrer">
+                    Instagram
+                </a>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(cafeSettings?.TelegramUrl))
+            {
+                <a href="@cafeSettings.TelegramUrl"
+                                  target="_blank"
+                                  rel="noopener noreferrer">
+                    Telegram
+                </a>
+            }
+
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(cafeSettings?.FooterText))
+        {
+            <p class="footer-description">
+                @cafeSettings.FooterText
+            </p>
+        }
+
+        <div class="footer-copyright">
+            © @DateTime.Now.Year @cafeName
+        </div>
+
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script src="~/js/customer.js" asp-append-version="true"></script>
+</body>
+</html>

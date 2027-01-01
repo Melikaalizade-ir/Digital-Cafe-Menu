@@ -1,76 +1,12 @@
 ﻿@model List<CafeMenu.Application.DTOs.ProductDto>
 @{
     ViewData["Title"] = "داشبورد مدیریت";
-    Layout = "_Layout";
+    Layout = "_AdminLayout";
     var productCount = ViewBag.ProductCount ?? 0;
     var categoryCount = ViewBag.CategoryCount ?? 0;
     var unavailableCount = ViewBag.UnavailableCount ?? 0;
     var latestProducts = Model ?? new List<CafeMenu.Application.DTOs.ProductDto>();
 }
-<div class="admin-layout">
-    <!-- Sidebar -->
-    <aside class="admin-sidebar">
-        <div class="brand">
-            <div class="brand-logo">
-                <img src="/images/icons/coffee-sidebar.png"
-                     alt="Cafe Menu Logo" />
-            </div>
-
-            <h2>کافه منو</h2>
-            <span>CAFE MENU ADMIN</span>
-        </div>
-        <nav class="sidebar-menu">
-
-            <a asp-controller="Admin" asp-action="Index" class="menu-item active">
-                <span class="menu-icon">⌂</span>
-                <span>داشبورد</span>
-            </a>
-
-            <a asp-controller="Products" asp-action="Index" class="menu-item">
-                <span class="menu-icon">♨</span>
-                <span>محصولات</span>
-            </a>
-
-            <a asp-controller="Categories" asp-action="Index" class="menu-item">
-                <span class="menu-icon">❖</span>
-                <span>دسته‌بندی‌ها</span>
-            </a>
-
-            <a asp-controller="Settings" asp-action="Index" class="menu-item">
-                <span class="menu-icon">⚙</span>
-                <span>تنظیمات کافه</span>
-            </a>
-
-        </nav>
-        <div class="sidebar-bottom">
-            <div class="sidebar-decoration">🌿</div>
-            <p>Good Coffee<br />Good Mood ♡</p>
-            <form asp-controller="Account" asp-action="Logout" method="post">
-                @Html.AntiForgeryToken()
-                <button type="submit" class="logout-button">
-                    <span>⇥</span>
-                    خروج از حساب
-                </button>
-            </form>
-        </div>
-    </aside>
-    <!-- Main Content -->
-    <main class="admin-main">
-        <!-- Topbar -->
-        <header class="admin-topbar">
-            <div class="topbar-greeting">
-                <span>پنل مدیریت کافه</span>
-                <small>خوش آمدید، روز خوبی داشته باشید.</small>
-            </div>
-            <div class="topbar-user">
-                <button class="notification-button" type="button">♧</button>
-                <div class="user-info">
-                    <strong>مدیر کافه</strong>
-                    <small>مدیر سیستم</small>
-                </div>
-                <div class="user-avatar">A</div>
-            </div>
-        </header>
         <div class="dashboard-content">
             <!-- Welcome Banner -->
 <section class="welcome-banner">
@@ -88,11 +24,9 @@
 
         <p>امیدواریم امروز روز خوبی داشته باشید ☕</p>
 
-        <a asp-controller="Products"
-           asp-action="Index"
-           class="banner-button">
-            مشاهده محصولات
-        </a>
+            <a href="/AdminProducts/Index" class="banner-button">
+                مشاهده محصولات
+            </a>
     </div>
 
 </section>
@@ -182,24 +116,21 @@
                         </div>
                    </div>
                    <div class="quick-actions">
-                        <a asp-controller="Products"
-                           asp-action="Create"
-                           class="quick-action primary-action">
-                            <span>＋</span>
-                            افزودن محصول
-                        </a>
-                        <a asp-controller="Categories"
-                           asp-action="Create"
-                           class="quick-action secondary-action">
-                            <span>▦</span>
-                            افزودن دسته‌بندی
-                        </a>
-                        <a asp-controller="Settings"
-                           asp-action="Index"
-                           class="quick-action light-action">
-                            <span>⚙</span>
-                            تنظیمات کافه
-                        </a>
+                <a href="/AdminProducts/Index"
+                   class="quick-action primary-action">
+                    <span>＋</span>
+                    افزودن محصول
+                </a>
+                <a href="/AdminCategories/Index"
+                   class="quick-action secondary-action">
+                    <span>▦</span>
+                    افزودن دسته‌بندی
+                </a>
+                <a href="/Settings/Index"
+                   class="quick-action light-action">
+                    <span>⚙</span>
+                    تنظیمات کافه
+                </a>
                     </div>
                 </div>
             </section>
@@ -219,11 +150,9 @@
                         </div>
                      
                     </div>
-                    <a asp-controller="Products"
-                       asp-action="Index"
-                       class="view-all-link">
-                        مشاهده همه ←
-                    </a>
+            <a href="/AdminProducts/Index" class="view-all-link">
+                مشاهده همه ←
+            </a>
                 </div>
                 @if (latestProducts.Any())
                 {
@@ -275,5 +204,3 @@
                 <span>ساخته‌شده با عشق و قهوه ♡</span>
             </footer>
         </div>
-    </main>
-</div>

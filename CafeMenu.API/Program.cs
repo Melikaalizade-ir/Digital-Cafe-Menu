@@ -5,7 +5,9 @@ using CafeMenu.Infrastructure.Repositories;
 using CafeMenu.Application.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using CafeMenu.Infrastructure.Services;
 using Microsoft.Extensions.DependencyInjection;
+using CafeMenu.API.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,18 +46,22 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 // ثبت MVC و API
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options => { options.Filters.AddService<CafeSettingsFilter>(); });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
 // ثبت Repositoryها
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<ICafeSettingsRepository, CafeSettingsRepository>();
 
 // ثبت Serviceها
+builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
-builder.Services.AddScoped<AdminSeeder>();
+builder.Services.AddScoped<ICafeSettingsService, CafeSettingsService>();
+builder.Services.AddScoped<CafeSettingsFilter>();
+// ثبت Admin Seeder
+builder.Services.AddScoped<AdminSeeder>(); 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {

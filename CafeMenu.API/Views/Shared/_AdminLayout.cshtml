@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cafe Menu Admin</title>
+
+    <link rel="stylesheet" href="~/css/admin.css" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    @{
+        var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+        var action = ViewContext.RouteData.Values["action"]?.ToString();
+    }
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    <img src="/images/icons/coffee-sidebar.png"
+                         alt="Cafe Menu" />
+                </div>
+
+                <h2>کافه منو</h2>
+                <span>CAFE MENU ADMIN</span>
+
+            </div>
+            <nav class="sidebar-menu">
+                <a href="/Admin/Index"
+                   class="menu-item @(controller == "Admin" ? "active" : "")">
+                    <span class="menu-icon">⌂</span>
+                    <span>داشبورد</span>
+                </a>
+
+                <a href="/AdminProducts/Index"
+                   class="menu-item @(controller == "AdminProducts" ? "active" : "")">
+                    <span class="menu-icon">♨</span>
+                    <span>محصولات</span>
+                </a>
+
+                <a href="/AdminCategories/Index"
+                   class="menu-item @(controller == "AdminCategories" ? "active" : "")">
+                    <span class="menu-icon">❖</span>
+                    <span>دسته‌بندی‌ها</span>
+                </a>
+
+                <a href="/AdminOrders/Index"
+                   class="menu-item @(controller == "AdminOrders" ? "active" : "")">
+                    <span class="menu-icon">▤</span>
+                    <span>سفارش‌ها</span>
+                </a>
+
+                <a href="/Settings/Index"
+                   class="menu-item @(controller == "Settings" ? "active" : "")">
+                    <span class="menu-icon">⚙</span>
+                    <span>تنظیمات کافه</span>
+                </a>
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-decoration">🌿</div>
+
+                <p>Good Coffee<br />Good Mood ♡</p>
+
+                <form asp-controller="Account"
+                      asp-action="Logout"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="logout-button">
+                        <span>⇥</span>
+                        خروج از حساب
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div class="topbar-greeting">
+
+                    <span>@ViewData["Title"]</span>
+
+                    <small>
+                        @ViewData["PageDescription"]
+                    </small>
+
+                </div>
+
+                <div class="topbar-user">
+
+                    <div class="user-info">
+                        <strong>مدیر کافه</strong>
+                        <small>مدیر سیستم</small>
+                    </div>
+
+                    <div class="user-avatar">A</div>
+
+                </div>
+
+            </header>
+
+            <div class="admin-page-content">
+
+                @RenderBody()
+
+            </div>
+
+        </main>
+
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

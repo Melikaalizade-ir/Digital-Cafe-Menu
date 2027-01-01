@@ -1,0 +1,313 @@
+﻿@using CafeMenu.Application.DTOs.CafeSettings
+
+@{
+    ViewData["Title"] = "تکمیل سفارش";
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+
+    var cafeSettings = ViewBag.CafeSettings as CafeSettingsDto;
+
+    var cafeName = !string.IsNullOrWhiteSpace(cafeSettings?.CafeName)
+        ? cafeSettings.CafeName
+        : "کافه مدام";
+}
+<main class="customer-page checkout-page">
+    <header class="checkout-header">
+        <a href="/Customer/Cart" class="checkout-back">←</a>
+
+        <div>
+            <span class="checkout-eyebrow">@cafeName</span>
+            <h1>تکمیل سفارش</h1>
+        </div>
+
+        <span class="checkout-icon">☕</span>
+    </header>
+
+    <section class="checkout-content">
+
+        <div class="checkout-message">
+            <span class="checkout-message-icon">♡</span>
+            <h2>تقریباً آماده‌ایم!</h2>
+            <p>فقط شماره میزت رو وارد کن تا سفارشت رو آماده کنیم.</p>
+        </div>
+
+        <div class="checkout-table-card">
+
+            <label for="tableNumber">شماره میز</label>
+
+            <div class="table-input-wrapper">
+                <span>♧</span>
+                <input type="number"
+                       id="tableNumber"
+                       min="1"
+                       step="1"
+                       placeholder="مثلاً ۵"
+                       required />
+            </div>
+
+            <small>شماره میز روی میز یا استند QR درج شده است.</small>
+
+        </div>
+
+        <div class="checkout-order-summary">
+            <div>
+                <span>تعداد محصولات</span>
+                <strong id="checkoutQuantity">۰</strong>
+            </div>
+
+            <div>
+                <span>مبلغ قابل پرداخت</span>
+                <strong id="checkoutTotal">۰ تومان</strong>
+            </div>
+        </div>
+
+        <button type="button" id="placeOrderButton" class="place-order-button">
+            ثبت سفارش
+            <span>←</span>
+        </button>
+
+        <a href="/Customer/Cart" class="back-to-cart">
+            بازگشت به سبد خرید
+        </a>
+
+    </section>
+
+    <div id="checkoutMessage" class="checkout-message-box"></div>
+</main>
+@section Styles {
+    <style>
+        .checkout-page {
+            min-height: 100vh;
+            max-width: 760px;
+            margin: auto;
+            padding: 30px 20px 60px;
+        }
+
+        .checkout-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 22px;
+            border: 1px solid rgba(255,255,255,.12);
+            background: rgba(255,255,255,.07);
+            backdrop-filter: blur(18px);
+            border-radius: 22px;
+        }
+
+        .checkout-back {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            color: var(--cream);
+            text-decoration: none;
+            background: rgba(255,255,255,.09);
+            border-radius: 14px;
+            font-size: 24px;
+        }
+
+        .checkout-header h1 {
+            color: var(--cream);
+            font-size: 20px;
+            margin: 4px 0 0;
+        }
+
+        .checkout-eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .checkout-icon {
+            margin-right: auto;
+            font-size: 27px;
+        }
+
+        .checkout-content {
+            margin-top: 35px;
+        }
+
+        .checkout-message {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .checkout-message-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 65px;
+            height: 65px;
+            border-radius: 22px;
+            background: rgba(217,185,184,.13);
+            color: var(--pink);
+            font-size: 30px;
+        }
+
+        .checkout-message h2 {
+            color: var(--cream);
+            font-size: 24px;
+            margin: 18px 0 8px;
+        }
+
+        .checkout-message p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .checkout-table-card {
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,.13);
+            background: rgba(255,255,255,.07);
+            backdrop-filter: blur(18px);
+            border-radius: 22px;
+        }
+
+            .checkout-table-card label {
+                display: block;
+                color: var(--cream);
+                font-weight: 700;
+                margin-bottom: 14px;
+            }
+
+        .table-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 16px;
+            height: 58px;
+            border: 1px solid rgba(255,255,255,.15);
+            background: rgba(0,0,0,.15);
+            border-radius: 15px;
+            color: var(--gold);
+        }
+
+            .table-input-wrapper input {
+                width: 100%;
+                height: 100%;
+                border: none;
+                outline: none;
+                background: transparent;
+                color: var(--cream);
+                font-family: inherit;
+                font-size: 17px;
+            }
+
+                .table-input-wrapper input::placeholder {
+                    color: rgba(255,255,255,.35);
+                }
+
+        .checkout-table-card small {
+            display: block;
+            color: var(--muted);
+            margin-top: 12px;
+            font-size: 11px;
+        }
+
+        .checkout-order-summary {
+            margin-top: 22px;
+            padding: 22px;
+            border: 1px solid rgba(255,255,255,.12);
+            background: rgba(255,255,255,.05);
+            border-radius: 20px;
+        }
+
+            .checkout-order-summary div {
+                display: flex;
+                justify-content: space-between;
+                gap: 15px;
+                color: var(--muted);
+                font-size: 13px;
+                padding: 9px 0;
+            }
+
+            .checkout-order-summary strong {
+                color: var(--cream);
+            }
+
+            .checkout-order-summary div:last-child strong {
+                color: var(--gold);
+                font-size: 17px;
+            }
+
+        .place-order-button {
+            width: 100%;
+            min-height: 58px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 17px;
+            background: linear-gradient(135deg, var(--burgundy-light), var(--burgundy));
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(112,38,63,.25);
+        }
+
+            .place-order-button:hover {
+                filter: brightness(1.12);
+            }
+
+            .place-order-button:disabled {
+                opacity: .6;
+                cursor: not-allowed;
+            }
+
+        .back-to-cart {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .checkout-message-box {
+            display: none;
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @@media (max-width: 600px) {
+            .checkout-page
+
+        {
+            padding: 15px 15px 100px;
+        }
+
+        .checkout-header {
+            padding: 15px;
+            gap: 12px;
+        }
+
+            .checkout-header h1 {
+                font-size: 18px;
+            }
+
+        .checkout-message h2 {
+            font-size: 21px;
+        }
+
+        .checkout-table-card {
+            padding: 18px;
+        }
+
+        .checkout-order-summary {
+            padding: 17px;
+        }
+
+        .place-order-button {
+            min-height: 54px;
+        }
+
+    }
+    </style>
+}
+@section Scripts { <script src="~/js/Checkout.js" asp-append-version="true"></script>}

@@ -1,99 +1,351 @@
-﻿@{
+﻿@using System.Globalization
+@using CafeMenu.Application.DTOs.CafeSettings
+@using CafeMenu.Application.DTOs
+@{
     ViewData["Title"] = "خانه";
-    Layout = "CustomerLayout";
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+
+    var products = ViewBag.Products as List<ProductDto> ?? new List<ProductDto>();
+    var categories = ViewBag.Categories as List<CategoryDto> ?? new List<CategoryDto>();
+
+    var cafeSettings = ViewBag.CafeSettings as CafeSettingsDto;
+
+    var cafeName = !string.IsNullOrWhiteSpace(cafeSettings?.CafeName)
+        ? cafeSettings.CafeName
+        : "کافه مدام";
+
+    var cafeLogo = cafeSettings?.LogoUrl;
 }
-<div class="customer-page">
-    <!--Header-->
+<main class="customer-page">
+    <!-- Header -->
     <header class="customer-header">
-        <a href="/Customer/Index" class="brand">
-            <span class="brand-symbol">M</span>
-            <div class="brand-name">
-                <strong>کافه مدام</strong>
-                <small>MODAM CAFE</small>
-            </div>
+
+        <a href="/Customer/Cart"
+           class="header-action cart-action"
+           aria-label="سبد خرید">
+
+            <span class="icon">🛒</span>
+            <span class="cart-count">0</span>
+
         </a>
-        <button class="header-cart" type="button">
-            <span>☘️</span>
-            <small>.</small>
-        </button>
+
+        <nav class="desktop-navigation">
+            <a href="/Customer/Index" class="active">خانه</a>
+            <a href="/Customer/Menu">منو</a>
+            <a href="/Customer/Index#about">درباره ما</a>
+            <a href="/Customer/Index#contact">تماس با ما</a>
+        </nav>
+
+        <a href="/Customer/Index" class="brand">
+
+            @if (!string.IsNullOrWhiteSpace(cafeLogo))
+            {
+                <img src="@cafeLogo"
+                     alt="@cafeName"
+                     class="brand-logo" />
+            }
+            else
+            {
+                <span class="brand-icon">☕</span>
+            }
+
+            <span class="brand-text">
+                <strong>@cafeName</strong>
+                <small>GOOD MOOD</small>
+            </span>
+
+        </a>
+
+        <a href="/Customer/Menu"
+           class="header-action menu-link"
+           aria-label="مشاهده منو">
+
+            <span>☰</span>
+
+        </a>
+
     </header>
-    <!--Hero Banner-->
-    <section class="hero-banner">
+    <!-- Hero Banner -->
+    <section class="hero">
 
         <div class="hero-content">
-            <span class="hero-lable">A MOMENT OF BLISS</span>
-            <h1>لحظه ای برای <br/>
-                آرامش و طعم خوب</h1>
-            <p>
-                عطر قهوه, طعم لحظه ها و حس خوب کنار هم بودن.
+
+            <span class="hero-eyebrow">
+                CAFE MENU 
+            </span>
+
+            <h1>
+                طعم واقعی قهوه
+                <br />
+                را تجربه کنید...
+            </h1>
+
+            <p class="hero-english">
+                More Than a Drink ♡
             </p>
-            <a href="#menu" class="hero-button">
+
+            <p class="hero-description">
+                لحظه‌های خاص، در کنار یک فنجان قهوه
+            </p>
+
+            <a href="/Customer/Menu" class="hero-button">
                 مشاهده منو
-                <span>⬅️</span>
+                <span>←</span>
             </a>
+
         </div>
+
         <div class="hero-decoration">
-            <span>☕️</span>
+            <span>✦</span>
+            <span>✧</span>
         </div>
+
     </section>
-    <!--Categories-->
-    <section class="categories-section" id="menu">
+
+
+    <!-- Categories -->
+    <section class="categories-section">
+
         <div class="section-heading">
+
             <div>
-                <span class="section-eyebrow">EXPLORE OUR MENU</span>
-                <h2>چی میل دارید؟</h2>
+                <h2>دسته‌بندی منو</h2>
+                <p>طعم مورد علاقه‌ات رو انتخاب کن</p>
             </div>
-            <a href="/Customer/Menu">مشاهده همه </a>
+
+            <a href="/Customer/Menu">
+                مشاهده همه
+            </a>
+
         </div>
+
         <div class="category-slider">
-            <button class="category-item active" type="button">
-               <span>✧</span>
-               <strong>همه</strong>
-            </button>
-            <button class="category-item" type="button">
-                <span>☕️</span>
-                <strong>قهوه</strong>
+
+            <button class="category-item active"
+                    type="button"
+                    data-category-id="all">
+
+                <span>✦</span>
+                <span>همه</span>
 
             </button>
-            <button class="category-item" type="button">
-                <span>♨</span>
-                <strong>نوشیدی گرم</strong>
-            </button>
-            <button class="category-item" type="button">
-                <span>🥮</span>
-                <strong>کیک و دسر</strong>
 
-            </button>
+            @if (categories != null && categories.Count > 0)
+            {
+                foreach (var category in categories)
+                {
+                    <button class="category-item"
+                            type="button"
+                            data-category-id="@category.Id">
+
+                        <span>☕</span>
+                        <span>@category.Name</span>
+
+                    </button>
+                }
+            }
+
         </div>
+
     </section>
-    <!--Products-->
-    <section class="products-section">
+
+
+    <!-- Products -->
+    <section class="products-section" id="products">
+
         <div class="section-heading">
+
             <div>
-                <span class="section-eyebrow">OUR SELECTION</span>
                 <h2>پیشنهاد کافه</h2>
+                <p>انتخابی برای لحظه‌های خوشمزه تو</p>
             </div>
+
+            <a href="/Customer/Menu">
+                همه محصولات ←
+            </a>
+
         </div>
-        <div class="products-container">
-            <div class="products-empty">
-                <span>☕️</span>
-                <p>محصولات منو در حال بارگذاری هستند....</p>
-            </div>
+
+
+        <!-- Search -->
+        <div class="search-box">
+
+            <input type="search"
+                   id="productSearch"
+                   placeholder="جست‌وجوی نوشیدنی مورد علاقه..." />
+
+            <span>⌕</span>
+
         </div>
+
+
+        <!-- Product Cards -->
+        <div class="products-grid">
+
+            @if (products != null && products.Count > 0)
+            {
+                foreach (var product in products)
+                {
+                    <article class="product-card"
+                             data-product-id="@product.Id"
+                             data-product-name="@product.Name"
+                             data-product-price="@product.Price.ToString(CultureInfo.InvariantCulture)"
+                             data-product-image="@product.ImageUrl"
+                             data-category-id="@product.CategoryId"
+                             data-is-available="@product.IsAvailable.ToString().ToLowerInvariant()">
+
+                        <div class="product-image">
+
+                            @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                            {
+                                <img src="@product.ImageUrl"
+                                     alt="@product.Name"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="product-image-placeholder">
+                                    ☕
+                                </div>
+                            }
+
+
+                            <!-- Favorite -->
+                            <button class="favorite-button"
+                                    type="button"
+                                    aria-label="افزودن به علاقه‌مندی‌ها">
+
+                                ♡
+
+                            </button>
+
+
+                            <!-- Availability -->
+                            @if (!product.IsAvailable)
+                            {
+                                <span class="product-badge unavailable-badge">
+                                    ناموجود
+                                </span>
+                            }
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <h3>@product.Name</h3>
+
+                            @if (!string.IsNullOrWhiteSpace(product.Description))
+                            {
+                                <p>@product.Description</p>
+                            }
+                            else
+                            {
+                                <p>یک انتخاب خوشمزه برای شما</p>
+                            }
+
+
+                            <div class="product-bottom">
+
+                                <strong>
+                                    @product.Price.ToString("N0") تومان
+                                </strong>
+
+
+                                @if (product.IsAvailable)
+                                {
+                                    <button class="add-button"
+                                            type="button"
+                                            aria-label="افزودن به سبد خرید">
+
+                                        +
+
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button class="add-button unavailable-button"
+                                            type="button"
+                                            disabled
+                                            aria-label="این محصول ناموجود است">
+
+                                        ×
+
+                                    </button>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+            }
+            else
+            {
+                <p class="empty-products">
+                    در حال حاضر محصولی برای نمایش وجود ندارد.
+                </p>
+            }
+
+        </div>
+
     </section>
-    <!--bottom Navigation-->
+
+
+    <!-- Promotional Banner -->
+    <section class="promo-banner">
+
+        <div class="promo-content">
+
+            <h2>یک تجربه خاص</h2>
+
+            <a href="/Customer/Menu">
+                کشف طعم‌های جدید ←
+            </a>
+
+        </div>
+
+        <div class="promo-decoration">
+            @cafeName ♡
+        </div>
+
+    </section>
+
+
+    <!-- Bottom Navigation -->
     <nav class="bottom-navigation">
-        <a href="/Customer/Index" class="bottom-nav-item active">
-        <span>🏠</span>
-        <small>خانه</small>
+
+        <a href="/Customer/Index"
+           class="bottom-nav-item active">
+
+            <span>⌂</span>
+            <small>خانه</small>
+
         </a>
-        <a href="/Customer/Menu" class="bottom-nav-item">
-        <span>⿳</span>
-        <small>منو</small>
+
+
+        <a href="/Customer/Menu"
+           class="bottom-nav-item">
+
+            <span>▦</span>
+            <small>منو</small>
+
         </a>
-        <a href="/Customer/Cart" class="bottom-nav-item">
-        <span>🛒</span>
-        <small>سبد خرید</small>
+
+
+        <a href="/Customer/Cart"
+           class="bottom-nav-item">
+
+            <span>▣</span>
+            <small>سفارش‌های من</small>
+
         </a>
+
     </nav>
-</div>
+
+
+    <!-- Notification -->
+    <div class="customer-notification"></div>
+
+</main>

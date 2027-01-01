@@ -1,0 +1,342 @@
+﻿@using CafeMenu.Application.DTOs
+@model List<CategoryDto>
+
+@{
+    ViewData["Title"] = "مدیریت دسته‌بندی‌ها";
+    ViewData["PageDescription"] = "مدیریت دسته‌بندی‌های منوی کافه";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-page categories-page">
+
+    <div class="page-header">
+        <div>
+            <h1>مدیریت دسته‌بندی‌ها</h1>
+            <p>دسته‌بندی‌های منوی کافه را مدیریت کنید.</p>
+        </div>
+
+        <button type="button"
+                                class="primary-btn"
+                                onclick="openCreateCategoryModal()">
+            + افزودن دسته‌بندی
+        </button>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert-error">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="category-summary">
+
+        <div class="summary-card">
+            <span>کل دسته‌بندی‌ها</span>
+            <strong>@Model.Count</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>دسته‌بندی‌های فعال</span>
+            <strong>@Model.Count(c => c.IsActive)</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>دسته‌بندی‌های غیرفعال</span>
+            <strong>@Model.Count(c => !c.IsActive)</strong>
+        </div>
+
+    </div>
+
+    <div class="categories-panel">
+
+        <div class="categories-toolbar">
+
+            <input type="text"
+                                      id="categorySearch"
+                                      placeholder="جستجوی دسته‌بندی..." />
+
+            <select id="categoryStatusFilter">
+                <option value="">همه وضعیت‌ها</option>
+                <option value="active">فعال</option>
+                <option value="inactive">غیرفعال</option>
+            </select>
+
+        </div>
+
+        <div class="categories-table-wrapper">
+
+            <table class="categories-table">
+
+                <thead>
+                    <tr>
+                        <th>ترتیب</th>
+                        <th>نام دسته‌بندی</th>
+                        <th>توضیحات</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var category in Model)
+                    {
+                        <tr class="category-row"
+                                                        data-name="@category.Name"
+                                                        data-status="@(category.IsActive ? "active" : "inactive")">
+
+                            <td>
+                                <span class="category-order">
+                                    @category.DisplayOrder
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong>@category.Name</strong>
+                            </td>
+
+                            <td>
+                                @(string.IsNullOrWhiteSpace(category.Description)
+                                                            ? "بدون توضیحات"
+                                                            : category.Description)
+                        </td>
+
+                            <td>
+                            @if (category.IsActive)
+                                {
+                                    <span class="category-status active">
+                                        فعال
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="category-status inactive">
+                                        غیرفعال
+                                    </span>
+                                }
+                            </td>
+
+                            <td class="category-actions">
+
+                                <button type="button"
+                                                                                class="edit-btn"
+                                                                                onclick="openEditCategoryModal(this)"
+                                                                                data-id="@category.Id"
+                                                                                data-name="@category.Name"
+                                                                                data-description="@category.Description"
+                                                                                data-order="@category.DisplayOrder"
+                                                                                data-active="@category.IsActive.ToString().ToLower()">
+                                    ویرایش
+                                </button>
+
+                                <form action="/AdminCategories/Delete"
+                                      method="post"
+                                      onsubmit="return confirm('آیا از حذف این دسته‌بندی مطمئن هستید؟');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@category.Id" />
+
+                                    <button type="submit" class="delete-btn">
+                                        حذف
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-categories">
+                <span>☕</span>
+                <p>هنوز دسته‌بندی‌ای ثبت نشده است.</p>
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+<div class="category-modal" id="categoryModal">
+    <div class="category-modal-content">
+
+        <div class="modal-header">
+            <h2 id="categoryModalTitle">افزودن دسته‌بندی</h2>
+
+            <button type="button"
+                    class="modal-close"
+                    onclick="closeCategoryModal()">
+                ×
+            </button>
+        </div>
+
+        <form id="categoryForm" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="Id" id="categoryId" />
+
+            <div class="form-group">
+                <label>نام دسته‌بندی</label>
+                <input type="text" name="Name" id="categoryName" required />
+            </div>
+
+            <div class="form-group">
+                <label>توضیحات</label>
+                <textarea name="Description"
+                          id="categoryDescription"
+                          rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>ترتیب نمایش</label>
+                <input type="number"
+                       name="DisplayOrder"
+                       id="categoryOrder"
+                       min="0"
+                       value="0"
+                       required />
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox"
+                           name="IsActive"
+                           id="categoryIsActive"
+                           value="true"
+                           checked />
+                    نمایش دسته‌بندی در منوی مشتری
+                </label>
+            </div>
+
+            <div class="modal-actions">
+                <button type="submit" class="primary-btn">
+                    ذخیره دسته‌بندی
+                </button>
+
+                <button type="button"
+                        class="secondary-btn"
+                        onclick="closeCategoryModal()">
+                    انصراف
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script>
+
+        const categoryModal = document.getElementById("categoryModal");
+        const categoryForm = document.getElementById("categoryForm");
+
+        function openCreateCategoryModal() {
+
+            categoryForm.reset();
+
+            categoryForm.action = "/AdminCategories/Create";
+
+            document.getElementById("categoryModalTitle").textContent =
+                "افزودن دسته‌بندی";
+
+            document.getElementById("categoryId").value = "";
+            document.getElementById("categoryOrder").value = 0;
+            document.getElementById("categoryIsActive").checked = true;
+
+            categoryModal.classList.add("active");
+        }
+
+        function openEditCategoryModal(button) {
+
+            const idField = document.getElementById("categoryId");
+            const nameField = document.getElementById("categoryName");
+            const descriptionField = document.getElementById("categoryDescription");
+            const orderField = document.getElementById("categoryOrder");
+            const activeField = document.getElementById("categoryIsActive");
+            const titleField = document.getElementById("categoryModalTitle");
+
+            if (!idField || !nameField || !descriptionField ||
+                !orderField || !activeField || !titleField) {
+
+                console.error("یکی از فیلدهای فرم دسته‌بندی پیدا نشد.");
+                return;
+            }
+
+            categoryForm.reset();
+
+            categoryForm.action = "/AdminCategories/Edit";
+
+            idField.value = button.dataset.id;
+            nameField.value = button.dataset.name;
+            descriptionField.value = button.dataset.description || "";
+            orderField.value = button.dataset.order || 0;
+            activeField.checked = button.dataset.active === "true";
+
+            titleField.textContent = "ویرایش دسته‌بندی";
+
+            categoryModal.classList.add("active");
+        }
+
+        function closeCategoryModal() {
+            categoryModal.classList.remove("active");
+        }
+
+        categoryModal.addEventListener("click", function(event) {
+
+            if (event.target === categoryModal) {
+                closeCategoryModal();
+            }
+
+        });
+
+        document.getElementById("categorySearch")
+            .addEventListener("input", filterCategories);
+
+        document.getElementById("categoryStatusFilter")
+            .addEventListener("change", filterCategories);
+
+        function filterCategories() {
+
+            const search = document.getElementById("categorySearch")
+                .value.toLowerCase();
+
+            const status = document.getElementById("categoryStatusFilter").value;
+
+            document.querySelectorAll(".category-row").forEach(row => {
+
+                const name = row.dataset.name.toLowerCase();
+                const rowStatus = row.dataset.status;
+
+                const matchesName = name.includes(search);
+                const matchesStatus = !status || rowStatus === status;
+
+                row.style.display =
+                    matchesName && matchesStatus ? "" : "none";
+
+            });
+        }
+
+    </script>
+
+}

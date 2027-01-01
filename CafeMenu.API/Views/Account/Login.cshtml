@@ -1,157 +1,213 @@
 ﻿@{
     Layout = null;
+    ViewData["Title"] = "ورود به پنل مدیریت";
 }
-@{
-    Layout = null;
-}
-@{
-Layout = null;
-ViewData["Title"] = "ورود به پنل مدیریت";
-}
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ورود مدیر | CafeMenu</title>
-<style>
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-    }
-    body {
-        font-family: Tahoma, sans-serif;
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: linear-gradient(135deg, #211710, #493323, #766047);
-        padding: 20px;
-    }
-    .login-card {
-        width: 100%;
-        max-width: 420px;
-        padding: 45px 35px;
-        background: rgba(255, 255, 255, 0.96);
-        border-radius: 22px;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    }
-    .logo {
-        text-align: center;
-        font-size: 32px;
-        margin-bottom: 12px;
-    }
-    h1 {
-        text-align: center;
-        color: #382719;
-        font-size: 23px;
-        margin-bottom: 10px;
-    }
-    .subtitle {
-        text-align: center;
-        color: #887969;
-        font-size: 13px;
-        margin-bottom: 35px;
-    }
-    .form-group {
-        margin-bottom: 20px;
-    }
-    label {
-        display: block;
-        margin-bottom: 9px;
-        color: #493323;
-        font-size: 14px;
-    }
-    input {
-        width: 100%;
-        padding: 14px;
-        border: 1px solid #ded5cb;
-        border-radius: 10px;
-        outline: none;
-        font-size: 14px;
-        direction: rtl;
-    }
-    input:focus {
-        border-color: #92704e;
-        box-shadow: 0 0 0 3px rgba(146,112,78,0.12);
-    }
-    button {
-        width: 100%;
-        padding: 15px;
-        border: none;
-        border-radius: 10px;
-        background: #493323;
-        color: white;
-        font-size: 15px;
-        cursor: pointer;
-        transition: 0.3s;
-        margin-top: 10px;
-    }
-    button:hover {
-        background: #76563a;
-        transform: translateY(-2px);
-    }
-    .error {
-        background: #fff0f0;
-        color: #b42318;
-        padding: 12px;
-        border-radius: 8px;
-        font-size: 13px;
-        margin-bottom: 20px;
-        text-align: center;
-    }
-    .footer {
-        text-align: center;
-        color: #a3978b;
-        font-size: 11px;
-        margin-top: 25px;
-    }
-</style>
+    <style>
+             * {
+                    box-sizing: border-box;
+                    margin: 0;
+                    padding: 0;
+
+        }
+
+            body {
+                    font-family: Tahoma, sans-serif;
+                    min-height: 100vh;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background: linear-gradient(135deg, #211710, #493323, #766047);
+                    padding: 20px;
+
+        }
+
+             .login-card {
+                    width: 100%;
+                    max-width: 420px;
+                    padding: 45px 35px;
+                    background: rgba(255, 255, 255, 0.96);
+                    border-radius: 22px;
+                    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+
+        }
+
+             .logo {
+                    text-align: center;
+                    font-size: 32px;
+                    margin-bottom: 12px;
+
+        }
+
+            h1 {
+                    text-align: center;
+                    color: #382719;
+                    font-size: 23px;
+                    margin-bottom: 10px;
+
+        }
+
+             .subtitle {
+                    text-align: center;
+                    color: #887969;
+                    font-size: 13px;
+                    margin-bottom: 35px;
+
+        }
+
+             .form-group {
+                    margin-bottom: 20px;
+
+        }
+
+            label {
+                    display: block;
+                    margin-bottom: 9px;
+                    color: #493323;
+                    font-size: 14px;
+
+        }
+
+            input {
+                    width: 100%;
+                    padding: 14px;
+                    border: 1px solid #ded5cb;
+                    border-radius: 10px;
+                    outline: none;
+                    font-size: 14px;
+                    direction: rtl;
+
+        }
+
+                input:focus {
+                        border-color: #92704e;
+                        box-shadow: 0 0 0 3px rgba(146,112,78,0.12);
+
+            }
+
+            button {
+                    width: 100%;
+                    padding: 15px;
+                    border: none;
+                    border-radius: 10px;
+                    background: #493323;
+                    color: white;
+                    font-size: 15px;
+                    cursor: pointer;
+                    transition: 0.3s;
+                    margin-top: 10px;
+
+        }
+
+                button:hover {
+                        background: #76563a;
+                        transform: translateY(-2px);
+
+            }
+
+             .customer-button {
+                    display: block;
+                    width: 100%;
+                    padding: 15px;
+                    margin-top: 12px;
+                    border: 1px solid #493323;
+                    border-radius: 10px;
+                    background: transparent;
+                    color: #493323;
+                    font-size: 14px;
+                    text-align: center;
+                    text-decoration: none;
+                    transition: 0.3s;
+
+        }
+
+                 .customer-button:hover {
+                        background: #f1ebe5;
+                        transform: translateY(-2px);
+
+            }
+
+             .error {
+                    background: #fff0f0;
+                    color: #b42318;
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-size: 13px;
+                    margin-bottom: 20px;
+                    text-align: center;
+
+        }
+
+             .footer {
+                    text-align: center;
+                    color: #a3978b;
+                    font-size: 11px;
+                    margin-top: 25px;
+
+        }
+    </style>
 </head>
 <body>
-<div class="login-card">
-    <div class="logo">☕</div>
-    <h1>پنل مدیریت کافه</h1>
-    <p class="subtitle">
-        برای ورود، اطلاعات حساب مدیر را وارد کنید.
-    </p>
-    @if (ViewBag.Error != null)
-    {
-        <div class="error">
-            @ViewBag.Error
+    <div class="login-card">
+
+        <div class="logo">☕</div>
+
+        <h1>پنل مدیریت کافه</h1>
+
+        <p class="subtitle">
+            برای ورود، اطلاعات حساب مدیر را وارد کنید.
+        </p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="error">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Account" asp-action="Login" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label for="username">نام کاربری</label>
+                <input type="text"
+                                          id="username"
+                                          name="username"
+                                          placeholder="نام کاربری خود را وارد کنید"
+                                          autocomplete="username"
+                                          required />
+            </div>
+
+            <div class="form-group">
+                <label for="password">رمز عبور</label>
+                <input type="password"
+                                          id="password"
+                                          name="password"
+                                          placeholder="رمز عبور خود را وارد کنید"
+                                          autocomplete="current-password"
+                                          required />
+            </div>
+
+            <button type="submit">
+                ورود به پنل مدیریت
+            </button>
+
+        </form>
+
+        <a href="/Customer" class="customer-button">
+            ☕ مشاهده منوی کافه
+        </a>
+
+        <div class="footer">
+            CafeMenu Management System
         </div>
-    }
-    <form asp-controller="Account" asp-action="Login" method="post">
-        @Html.AntiForgeryToken()
-        <div class="form-group">
-            <label for="username">نام کاربری</label>
-            <input
-                type="text"
-                id="username"
-                name="username"
-                placeholder="نام کاربری خود را وارد کنید"
-                autocomplete="username"
-                required />
-        </div>
-        <div class="form-group">
-            <label for="password">رمز عبور</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="رمز عبور خود را وارد کنید"
-                autocomplete="current-password"
-                required />
-        </div>
-        <button type="submit">
-            ورود به پنل مدیریت
-        </button>
-    </form>
-    <div class="footer">
-        CafeMenu Management System
+
     </div>
-</div>
 </body>
 </html>

@@ -1,0 +1,336 @@
+﻿@model CafeMenu.Application.DTOs.CafeSettings.CafeSettingsDto
+
+@{
+    ViewData["Title"] = "تنظیمات کافه";
+    Layout = "_AdminLayout";
+}
+
+        <div class="dashboard-content">
+
+            <!-- Page Heading -->
+            <section class="settings-heading">
+
+                <div>
+                    <span class="settings-eyebrow">CAFE CONFIGURATION</span>
+
+                    <h1>تنظیمات کافه</h1>
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div style="background:#ffe5e5; color:#a00000; padding:15px; margin:15px 0;">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+                    <p>
+                        اطلاعاتی که مشتریان در منوی دیجیتال مشاهده می‌کنند
+                        از این بخش مدیریت می‌شوند.
+                    </p>
+                </div>
+
+                <div class="settings-heading-icon">
+                    ☕
+                </div>
+
+            </section>
+
+            <!-- Success Message -->
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="settings-success">
+                    ✓ @TempData["SuccessMessage"]
+                </div>
+            }
+
+            <!-- Validation Errors -->
+            <div asp-validation-summary="ModelOnly"
+                                  class="settings-validation"></div>
+
+            <!-- Settings Form -->
+            <form asp-controller="Settings"
+                                    asp-action="Index"
+                                    method="post"
+                                    enctype="multipart/form-data"
+                                    class="settings-form">
+
+                @Html.AntiForgeryToken()
+        <div asp-validation-summary="All"
+             style="color: red; background: #fff0f0; padding: 12px; border-radius: 8px; margin-bottom: 15px;">
+        </div>
+                <!-- General Information -->
+                <section class="settings-card">
+
+                    <div class="settings-card-heading">
+                        <div>
+                            <h3>اطلاعات اصلی کافه</h3>
+                            <p>نام و لوگوی کافه را مشخص کنید.</p>
+                        </div>
+
+                        <span class="settings-card-icon">☕</span>
+                    </div>
+
+                    <div class="settings-fields">
+
+                        <div class="settings-field">
+                            <label asp-for="CafeName">
+                                نام کافه
+                                <span>*</span>
+                            </label>
+
+                    <div class="form-group">
+                        <label for="CafeName">نام کافه</label>
+
+                        <input type="text"
+                               id="CafeName"
+                               name="CafeName"
+                               value="@Model.CafeName"
+                               class="form-control"
+                               required />
+                    </div>
+
+                            <span asp-validation-for="CafeName"
+                                                                    class="field-error"></span>
+                        </div>
+
+                        <div class="settings-field logo-field">
+
+                            <label>لوگوی کافه</label>
+
+                            <div class="logo-upload-area">
+
+                                <div class="logo-preview"
+                                                                          id="logoPreview">
+
+                                    @if (!string.IsNullOrWhiteSpace(Model.LogoUrl))
+                                    {
+                                        <img src="@Model.LogoUrl"
+                                                                                          alt="لوگوی کافه" />
+                                    }
+                                    else
+                                    {
+                                        <span>☕</span>
+                                    }
+
+                                </div>
+
+                                <div class="logo-upload-content">
+
+                                    <label for="logoFile"
+                                                                                      class="logo-upload-button">
+
+                                        انتخاب تصویر
+
+                                    </label>
+
+                                    <input type="file"
+                                                                                      id="logoFile"
+                                                                                      name="logoFile"
+                                                                                      accept=".jpg,.jpeg,.png,.webp"
+                                                                                      hidden />
+
+                                    <small>
+                                        فرمت JPG، PNG یا WEBP
+                                        <br />
+                                        حداکثر حجم ۲ مگابایت
+                                    </small>
+
+                                    <span id="logoFileName"></span>
+
+                                </div>
+
+                            </div>
+
+                            <span asp-validation-for="LogoUrl"
+                                                                    class="field-error"></span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Contact Information -->
+                <section class="settings-card">
+
+                    <div class="settings-card-heading">
+                        <div>
+                            <h3>اطلاعات تماس و آدرس</h3>
+                            <p>راه‌های ارتباطی و موقعیت کافه.</p>
+                        </div>
+
+                        <span class="settings-card-icon">⌖</span>
+                    </div>
+
+                    <div class="settings-fields">
+
+                        <div class="settings-field">
+
+                            <label asp-for="PhoneNumber">
+                                شماره تماس
+                            </label>
+
+                    <input type="tel"
+                                  id="PhoneNumber"
+                                  name="PhoneNumber"
+                                  value="@Model.PhoneNumber"
+                                  class="form-control"
+                                  placeholder="مثلاً 09123456789" />
+
+                            <span asp-validation-for="PhoneNumber"
+                                                                    class="field-error"></span>
+
+                        </div>
+
+                        <div class="settings-field">
+
+                            <label asp-for="Address">
+                                آدرس کافه
+                            </label>
+                    <textarea id="Address"
+                              name="Address"
+                              rows="3"
+                              class="form-control"
+                              placeholder="آدرس کامل کافه را وارد کنید...">@Model.Address</textarea>
+                            <span asp-validation-for="Address"
+                                                                    class="field-error"></span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Social Media -->
+                <section class="settings-card">
+
+                    <div class="settings-card-heading">
+                        <div>
+                            <h3>شبکه‌های اجتماعی</h3>
+                            <p>لینک صفحات اجتماعی کافه را وارد کنید.</p>
+                        </div>
+
+                        <span class="settings-card-icon">◎</span>
+                    </div>
+
+                    <div class="settings-fields">
+
+                        <div class="settings-field">
+
+                            <label asp-for="InstagramUrl">
+                                آدرس اینستاگرام
+                            </label>
+                    <input type="url"
+                                  id="InstagramUrl"
+                                  name="InstagramUrl"
+                                  value="@Model.InstagramUrl"
+                                  class="form-control"
+                                  placeholder="https://instagram.com/yourcafe" />
+                            <span asp-validation-for="InstagramUrl"
+                                                                    class="field-error"></span>
+
+                        </div>
+
+                        <div class="settings-field">
+
+                            <label asp-for="TelegramUrl">
+                                آدرس تلگرام
+                            </label>
+                    <input type="url"
+                                  id="TelegramUrl"
+                                  name="TelegramUrl"
+                                  value="@Model.TelegramUrl"
+                                  class="form-control"
+                                  placeholder="https://t.me/yourcafe" />
+                            <span asp-validation-for="TelegramUrl"
+                                                                    class="field-error"></span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Footer -->
+                <section class="settings-card">
+
+                    <div class="settings-card-heading">
+                        <div>
+                            <h3>تنظیمات فوتر</h3>
+                            <p>متنی که در انتهای صفحات منوی مشتری نمایش داده می‌شود.</p>
+                        </div>
+
+                        <span class="settings-card-icon">✎</span>
+                    </div>
+
+                    <div class="settings-field">
+
+                        <label asp-for="FooterText">
+                            متن فوتر
+                        </label>
+
+                        <textarea asp-for="FooterText"
+                                                                    rows="3"
+                                                                    placeholder="مثلاً با عشق برای شما آماده می‌کنیم ♡"></textarea>
+
+                        <span asp-validation-for="FooterText"
+                                                            class="field-error"></span>
+
+                    </div>
+
+                </section>
+
+                <!-- Submit -->
+                <div class="settings-submit-area">
+
+                    <button type="submit"
+                                                        class="settings-save-button">
+
+                        ذخیره تنظیمات
+
+                        <span>✓</span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <footer class="dashboard-footer">
+                <span>Café Menu Admin Panel</span>
+                <span>ساخته‌شده با عشق و قهوه ♡</span>
+            </footer>
+
+        </div>
+
+@section Scripts {
+
+    <script>
+        const logoInput = document.getElementById("logoFile");
+        const logoPreview = document.getElementById("logoPreview");
+        const logoFileName = document.getElementById("logoFileName");
+
+        logoInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) return;
+
+            logoFileName.textContent = file.name;
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+
+                logoPreview.innerHTML = "";
+
+                const image = document.createElement("img");
+
+                image.src = event.target.result;
+                image.alt = "پیش‌نمایش لوگو";
+
+                logoPreview.appendChild(image);
+            };
+
+            reader.readAsDataURL(file);
+        });
+    </script>
+
+}

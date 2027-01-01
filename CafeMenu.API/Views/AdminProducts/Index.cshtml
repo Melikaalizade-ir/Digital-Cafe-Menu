@@ -1,0 +1,472 @@
+﻿@using CafeMenu.Application.DTOs
+@model List<ProductDto>
+
+@{
+    ViewData["Title"] = "مدیریت محصولات";
+    Layout = "_AdminLayout";
+
+    var categories = ViewBag.Categories as List<CategoryDto>
+    ?? new List<CategoryDto>();
+}
+
+<div class="admin-page products-page">
+    <div class="page-header">
+        <div>
+            <h1>مدیریت محصولات</h1>
+            <p>محصولات منوی کافه را مدیریت کنید.</p>
+        </div>
+
+        <button type="button" class="primary-btn" onclick="openCreateModal()">
+            + افزودن محصول جدید
+        </button>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert-error">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="products-summary">
+        <div class="summary-card">
+            <span>تعداد کل محصولات</span>
+            <strong>@Model.Count</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>محصولات فعال</span>
+            <strong>@Model.Count(p => p.IsActive)</strong>
+        </div>
+
+        <div class="summary-card">
+            <span>محصولات ناموجود</span>
+            <strong>@Model.Count(p => !p.IsAvailable)</strong>
+        </div>
+    </div>
+
+    <div class="products-panel">
+
+        <div class="products-toolbar">
+            <input type="text"
+                                      id="productSearch"
+                                      placeholder="جستجوی نام محصول..." />
+
+            <select id="categoryFilter">
+                <option value="">همه دسته‌بندی‌ها</option>
+
+                @foreach (var category in categories)
+                {
+                    <option value="@category.Name">@category.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="products-table-wrapper">
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>تصویر</th>
+                        <th>نام محصول</th>
+                        <th>دسته‌بندی</th>
+                        <th>قیمت</th>
+                        <th>نمایش در منو</th>
+                        <th>وضعیت موجودی</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productsTableBody">
+
+                    @foreach (var product in Model)
+                    {
+                        <tr class="product-row"
+                                                        data-name="@product.Name"
+                                                        data-category="@product.CategoryName">
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                                {
+                                    <img src="@product.ImageUrl"
+                                                                                  class="product-thumbnail"
+                                                                                  alt="@product.Name" />
+                                }
+                                else
+                                {
+                                    <div class="no-product-image">☕</div>
+                                }
+                            </td>
+
+                            <td><strong>@product.Name</strong></td>
+
+                            <td>@product.CategoryName</td>
+
+                            <td>@product.Price.ToString("N0") تومان</td>
+
+                            <td>
+                                @if (product.IsActive)
+                                {
+                                    <span class="status-badge active">فعال</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge inactive">غیرفعال</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (product.IsAvailable)
+                                {
+                                    <span class="status-badge active">موجود</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge unavailable">ناموجود</span>
+                                }
+                            </td>
+
+                            <td class="product-actions">
+
+                                <button type="button"
+                                                                                class="edit-btn"
+                                                                                onclick="openEditModal(this)"
+                                                                                data-id="@product.Id"
+                                                                                data-name="@product.Name"
+                                                                                data-description="@product.Description"
+                                                                                data-price="@product.Price"
+                                                                                data-category="@product.CategoryId"
+                                                                                data-image="@product.ImageUrl"
+                                                                                data-active="@product.IsActive.ToString().ToLower()"
+                                                                                data-available="@product.IsAvailable.ToString().ToLower()">
+                                    ویرایش
+                                </button>
+
+                                <form action="/AdminProducts/Delete"
+                                                                            method="post"
+                                                                            onsubmit="return confirm('آیا از حذف این محصول مطمئن هستید؟');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                                                                      name="id"
+                                                                                      value="@product.Id" />
+
+                                    <button type="submit" class="delete-btn">
+                                        حذف
+                                    </button>
+                                </form>
+
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="empty-products">
+                هنوز محصولی ثبت نشده است.
+            </div>
+        }
+
+    </div>
+</div>
+
+
+<!-- Product Modal -->
+
+<div class="product-modal" id="productModal">
+
+    <div class="product-modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">افزودن محصول جدید</h2>
+
+            <button type="button"
+                                        class="modal-close"
+                                        onclick="closeProductModal()">
+                ×
+            </button>
+        </div>
+
+        <form id="productForm"
+                            action="/AdminProducts/Create"
+                            method="post"
+                            enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="Id" id="productId" />
+
+            <div class="form-group">
+                <label for="productName">نام محصول</label>
+                <input type="text"
+                                              name="Name"
+                                              id="productName"
+                                              required />
+            </div>
+
+            <div class="form-group">
+                <label for="productDescription">توضیحات</label>
+                <textarea name="Description"
+                                                    id="productDescription"
+                                                    rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="productPrice">قیمت (تومان)</label>
+                <input type="number"
+                                              name="Price"
+                                              id="productPrice"
+                                              min="1"
+                                              step="1"
+                                              required />
+            </div>
+
+            <div class="form-group">
+                <label for="productCategory">دسته‌بندی</label>
+
+                <select name="CategoryId"
+                                                id="productCategory"
+                                                required>
+
+                    <option value="">انتخاب دسته‌بندی</option>
+
+                    @foreach (var category in categories)
+                    {
+                        <option value="@category.Id">@category.Name</option>
+                    }
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="productImage">تصویر محصول</label>
+
+                <input type="file"
+                                              name="image"
+                                              id="productImage"
+                                              accept=".jpg,.jpeg,.png,.webp" />
+
+                <small>حداکثر حجم تصویر: ۲ مگابایت</small>
+
+                <img id="imagePreview"
+                                          class="image-preview"
+                                          style="display:none;"
+                                          alt="پیش‌نمایش تصویر" />
+            </div>
+
+           
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox"
+                           name="IsActive"
+                           id="productIsActive"
+                           value="true" />
+                    نمایش محصول در منوی مشتری
+                </label>
+
+                <input type="hidden" name="IsActive" value="false" />
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox"
+                           name="IsAvailable"
+                           id="productIsAvailable"
+                           value="true" />
+                    محصول موجود است
+                </label>
+
+                <input type="hidden" name="IsAvailable" value="false" />
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="submit" class="primary-btn">
+                    ذخیره محصول
+                </button>
+
+                <button type="button"
+                                                class="secondary-btn"
+                                                onclick="closeProductModal()">
+                    انصراف
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        function openCreateModal() {
+
+            const modal = document.getElementById("productModal");
+            const form = document.getElementById("productForm");
+
+            form.reset();
+            form.action = "/AdminProducts/Create";
+
+            document.getElementById("modalTitle").textContent = "افزودن محصول جدید";
+            document.getElementById("productId").value = "";
+
+            document.getElementById("productIsActive").checked = true;
+            document.getElementById("productIsAvailable").checked = true;
+
+            const preview = document.getElementById("imagePreview");
+            preview.src = "";
+            preview.style.display = "none";
+
+            modal.classList.add("show");
+        }
+
+
+        function openEditModal(button) {
+
+            const modal = document.getElementById("productModal");
+            const form = document.getElementById("productForm");
+
+            const idField = document.getElementById("productId");
+            const nameField = document.getElementById("productName");
+            const descriptionField = document.getElementById("productDescription");
+            const priceField = document.getElementById("productPrice");
+            const categoryField = document.getElementById("productCategory");
+            const activeField = document.getElementById("productIsActive");
+            const availableField = document.getElementById("productIsAvailable");
+            const imageField = document.getElementById("productImage");
+            const preview = document.getElementById("imagePreview");
+            const title = document.getElementById("modalTitle");
+
+            const fields = {
+                modal,
+                form,
+                idField,
+                nameField,
+                priceField,
+                categoryField,
+                activeField,
+                availableField,
+                imageField,
+                preview,
+                title
+            };
+
+            const missingFields = Object.entries(fields)
+                .filter(([key, value]) => !value)
+                .map(([key]) => key);
+
+            if (missingFields.length > 0) {
+                console.error("Missing product form elements:", missingFields);
+                alert("فیلدهای زیر پیدا نشدند: " + missingFields.join(", "));
+                return;
+            }
+
+            form.reset();
+            form.action = "/AdminProducts/Edit";
+
+            title.textContent = "ویرایش محصول";
+
+            idField.value = button.dataset.id || "";
+            nameField.value = button.dataset.name || "";
+            if (descriptionField) {
+               descriptionField.value = button.dataset.description ?? "";
+            }
+            priceField.value = button.dataset.price || "";
+            categoryField.value = button.dataset.category || "";
+
+            activeField.checked = button.dataset.active === "true";
+            availableField.checked = button.dataset.available === "true";
+
+            imageField.value = "";
+
+            const image = button.dataset.image;
+
+            if (image) {
+                preview.src = image;
+                preview.style.display = "block";
+            } else {
+                preview.src = "";
+                preview.style.display = "none";
+            }
+
+            modal.classList.add("show");
+        }
+
+
+        function closeProductModal() {
+            document.getElementById("productModal").classList.remove("show");
+        }
+
+
+        // Image Preview
+
+        document.getElementById("productImage")
+            .addEventListener("change", function () {
+
+                const file = this.files[0];
+                const preview = document.getElementById("imagePreview");
+
+                if (!file) {
+                    preview.src = "";
+                    preview.style.display = "none";
+                    return;
+                }
+
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+            });
+
+
+        // Product Search and Filter
+
+        document.getElementById("productSearch")
+            .addEventListener("input", filterProducts);
+
+        document.getElementById("categoryFilter")
+            .addEventListener("change", filterProducts);
+
+
+        function filterProducts() {
+
+            const search = document.getElementById("productSearch")
+                .value.toLowerCase();
+
+            const category = document.getElementById("categoryFilter").value;
+
+            document.querySelectorAll(".product-row").forEach(row => {
+
+                const name = (row.dataset.name || "").toLowerCase();
+                const rowCategory = row.dataset.category || "";
+
+                const matchesName = name.includes(search);
+                const matchesCategory = !category || rowCategory === category;
+
+                row.style.display =
+                    matchesName && matchesCategory ? "" : "none";
+            });
+        }
+
+
+        // Close modal by clicking outside
+
+        document.getElementById("productModal")
+            .addEventListener("click", function (event) {
+
+                if (event.target === this) {
+                    closeProductModal();
+                }
+            });
+
+    </script>
+}
